@@ -1,0 +1,383 @@
+{
+  "dataset": "repeat_purchase_transformation",
+  "steps": [
+    {
+      "column": "ghost rows",
+      "action": "keep (filled in)",
+      "reason": "measured: board D1",
+      "rows_affected": 65,
+      "carries": {
+        "keep_ghost_rows": true
+      }
+    },
+    {
+      "column": "impossible values",
+      "action": "repair",
+      "reason": "measured: board D2",
+      "rows_affected": 94,
+      "carries": {
+        "step": "repair impossible values"
+      }
+    },
+    {
+      "column": "history columns",
+      "action": "recovery: both",
+      "reason": "measured: board D3",
+      "rows_affected": 6469,
+      "carries": {
+        "steps": [
+          "repair impossible values",
+          "recover mean from total / count"
+        ],
+        "row_steps": [
+          "add ghost rows",
+          "recover days since"
+        ]
+      }
+    },
+    {
+      "column": "missing values",
+      "action": "structural, then median",
+      "reason": "measured: board D4",
+      "rows_affected": 6469,
+      "carries": {
+        "fill_numeric": "structural"
+      }
+    },
+    {
+      "column": "missing labels",
+      "action": "global mode",
+      "reason": "measured: board D4",
+      "rows_affected": 749,
+      "carries": {
+        "fill_categorical": "mode"
+      }
+    },
+    {
+      "column": "history columns",
+      "action": "gap spread after two purchases: 0 (structural)",
+      "reason": "measured: board D4c",
+      "rows_affected": 365,
+      "carries": {
+        "two_gap_spread": true
+      }
+    },
+    {
+      "column": "money, count and day columns",
+      "action": "keep",
+      "reason": "measured: board D5",
+      "rows_affected": 27,
+      "carries": {
+        "outliers": "keep"
+      }
+    },
+    {
+      "column": "categoricals",
+      "action": "encoding one-hot, scaler standard",
+      "reason": "measured: board D6",
+      "rows_affected": 6,
+      "carries": {
+        "encoding": "one-hot",
+        "scaler": "standard"
+      }
+    },
+    {
+      "column": "categoricals",
+      "action": "one-hot rare levels: merge < 10",
+      "reason": "measured: board D6",
+      "rows_affected": 6,
+      "carries": {
+        "min_frequency": 10
+      }
+    },
+    {
+      "column": "categoricals",
+      "action": "dropped: none",
+      "reason": "measured: board D7",
+      "rows_affected": 0,
+      "carries": {
+        "categorical": [
+          "payment_type",
+          "salesperson",
+          "commercial_zone",
+          "transport_method",
+          "warehouse",
+          "document_series"
+        ]
+      }
+    },
+    {
+      "column": "clientes.csv",
+      "action": "no join",
+      "reason": "measured: board D8",
+      "rows_affected": 1143,
+      "carries": null
+    },
+    {
+      "column": "engineered features",
+      "action": "added: overdue_ratio, recent_share, purchases_per_year, spend_per_purchase_365d, discount_share, margin_rate",
+      "reason": "measured: board D9",
+      "rows_affected": 6,
+      "carries": {
+        "added": [
+          "overdue_ratio",
+          "recent_share",
+          "purchases_per_year",
+          "spend_per_purchase_365d",
+          "discount_share",
+          "margin_rate"
+        ],
+        "replaced": []
+      }
+    },
+    {
+      "column": "flags",
+      "action": "added: none",
+      "reason": "measured: board D9",
+      "rows_affected": 0,
+      "carries": {
+        "added": []
+      }
+    },
+    {
+      "column": "team features",
+      "action": "added: none",
+      "reason": "measured: board D9",
+      "rows_affected": 0,
+      "carries": {
+        "added": []
+      }
+    },
+    {
+      "column": "random_noise and redundancy",
+      "action": "all features",
+      "reason": "measured: board D10",
+      "rows_affected": 6469,
+      "carries": {
+        "selector": null,
+        "numeric": [
+          "total_payable",
+          "gross_total",
+          "net_total",
+          "tax_total",
+          "shipping_total",
+          "global_discount",
+          "line_discount",
+          "cost",
+          "n_line_items",
+          "invoice_count_current_purchase",
+          "days_since_previous_purchase",
+          "customer_tenure_days",
+          "prior_purchase_count",
+          "prior_total_spend",
+          "prior_mean_purchase_value",
+          "prior_std_purchase_value",
+          "prior_min_purchase_value",
+          "prior_max_purchase_value",
+          "prior_mean_gap_days",
+          "prior_std_gap_days",
+          "purchase_count_30d",
+          "spend_30d",
+          "purchase_count_90d",
+          "spend_90d",
+          "purchase_count_180d",
+          "spend_180d",
+          "purchase_count_365d",
+          "spend_365d",
+          "random_noise",
+          "overdue_ratio",
+          "recent_share",
+          "purchases_per_year",
+          "spend_per_purchase_365d",
+          "discount_share",
+          "margin_rate"
+        ]
+      }
+    },
+    {
+      "column": "ghost rows",
+      "action": "filled from: customer's median",
+      "reason": "measured: board D1b",
+      "rows_affected": 65,
+      "carries": {
+        "row_steps": [
+          "add ghost rows",
+          "recover days since",
+          "fill ghost rows from customer"
+        ]
+      }
+    },
+    {
+      "column": "overdue ratio",
+      "action": "rebuilt after the recovery",
+      "reason": "measured: board D12a",
+      "rows_affected": 6469,
+      "carries": {
+        "row_steps": [
+          "add ghost rows",
+          "recover days since",
+          "fill ghost rows from customer",
+          "recompute overdue ratio"
+        ]
+      }
+    },
+    {
+      "column": "calendar features",
+      "action": "added: purchase_month_sin, purchase_month_cos, purchase_dow, purchase_quarter",
+      "reason": "measured: board D12b",
+      "rows_affected": 6469,
+      "carries": {
+        "added": [
+          "purchase_month_sin",
+          "purchase_month_cos",
+          "purchase_dow",
+          "purchase_quarter"
+        ]
+      }
+    },
+    {
+      "column": "further ratios",
+      "action": "added: none",
+      "reason": "measured: board D12c/D12d",
+      "rows_affected": 6469,
+      "carries": {
+        "choice": "none"
+      }
+    },
+    {
+      "column": "cut-off",
+      "action": "0.35",
+      "reason": "measured: board D11 (F1)",
+      "rows_affected": 6469,
+      "carries": {
+        "cut_off": 0.35
+      }
+    },
+    {
+      "column": "final recipe",
+      "action": "rules to rebuild the pipeline",
+      "reason": "every step adopted above",
+      "rows_affected": 6469,
+      "carries": {
+        "steps": [
+          "repair impossible values",
+          "recover mean from total / count",
+          "engineered features",
+          "calendar features"
+        ],
+        "row_steps": [
+          "add ghost rows",
+          "recover days since",
+          "fill ghost rows from customer",
+          "recompute overdue ratio"
+        ],
+        "selector": null,
+        "recipe": {
+          "numeric": [
+            "total_payable",
+            "gross_total",
+            "net_total",
+            "tax_total",
+            "shipping_total",
+            "global_discount",
+            "line_discount",
+            "cost",
+            "n_line_items",
+            "invoice_count_current_purchase",
+            "days_since_previous_purchase",
+            "customer_tenure_days",
+            "prior_purchase_count",
+            "prior_total_spend",
+            "prior_mean_purchase_value",
+            "prior_std_purchase_value",
+            "prior_min_purchase_value",
+            "prior_max_purchase_value",
+            "prior_mean_gap_days",
+            "prior_std_gap_days",
+            "purchase_count_30d",
+            "spend_30d",
+            "purchase_count_90d",
+            "spend_90d",
+            "purchase_count_180d",
+            "spend_180d",
+            "purchase_count_365d",
+            "spend_365d",
+            "random_noise",
+            "overdue_ratio",
+            "recent_share",
+            "purchases_per_year",
+            "spend_per_purchase_365d",
+            "discount_share",
+            "margin_rate",
+            "purchase_month_sin",
+            "purchase_month_cos",
+            "purchase_dow"
+          ],
+          "categorical": [
+            "payment_type",
+            "salesperson",
+            "commercial_zone",
+            "transport_method",
+            "warehouse",
+            "document_series",
+            "purchase_quarter"
+          ],
+          "fill_numeric": "structural",
+          "fill_categorical": "mode",
+          "indicators": [],
+          "outliers": "keep",
+          "log1p": [
+            "total_payable",
+            "gross_total",
+            "net_total",
+            "tax_total",
+            "shipping_total",
+            "global_discount",
+            "line_discount",
+            "cost",
+            "n_line_items",
+            "invoice_count_current_purchase",
+            "days_since_previous_purchase",
+            "prior_purchase_count",
+            "prior_total_spend",
+            "prior_mean_purchase_value",
+            "prior_std_purchase_value",
+            "prior_min_purchase_value",
+            "prior_max_purchase_value",
+            "prior_mean_gap_days",
+            "prior_std_gap_days",
+            "purchase_count_30d",
+            "spend_30d",
+            "purchase_count_90d",
+            "spend_90d",
+            "purchase_count_180d",
+            "spend_180d",
+            "purchase_count_365d",
+            "spend_365d",
+            "purchases_per_year",
+            "spend_per_purchase_365d"
+          ],
+          "encoding": "one-hot",
+          "scaler": "standard",
+          "two_gap_spread": true,
+          "min_frequency": 10
+        },
+        "cut_off": 0.35,
+        "folds": [
+          "2020-01-01",
+          "2020-07-01",
+          "2021-01-01",
+          "2021-07-01",
+          "2022-01-01",
+          "2022-07-01",
+          "2023-01-01",
+          "2023-07-01",
+          "2024-01-01",
+          "2024-07-01"
+        ],
+        "folds_end": "2025-02-16",
+        "purge_days": 90
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "assessment": "nested time-based cross-validation: 10 outer half-year folds (2020 H1 to 2024 H2), 3 inner half-year folds inside each outer training side, 90-day gap; no holdout; final test = Kaggle submission",
+  "adopted": "logistic regression \u00b7 default",
+  "model": "logistic regression",
+  "search": "default",
+  "setting": {},
+  "selector": "forward selection, k = 5",
+  "final_columns": [
+    "net_total",
+    "purchase_count_365d",
+    "discount_share",
+    "margin_rate",
+    "purchase_month_sin"
+  ],
+  "cut_off_f1": 0.4,
+  "random_search_iterations": 60,
+  "nested": {
+    "always 1": {
+      "AUC": 0.5,
+      "AUC_SEM": 0.0,
+      "F1": 0.7195,
+      "verdict_vs_reference": "worse"
+    },
+    "logistic regression \u00b7 default": {
+      "AUC": 0.7799,
+      "AUC_SEM": 0.0104,
+      "F1": 0.7423,
+      "verdict_vs_reference": "nan"
+    },
+    "logistic regression \u00b7 grid": {
+      "AUC": 0.7785,
+      "AUC_SEM": 0.0105,
+      "F1": 0.7411,
+      "verdict_vs_reference": "inside the noise"
+    },
+    "Gaussian naive Bayes \u00b7 default": {
+      "AUC": 0.759,
+      "AUC_SEM": 0.0098,
+      "F1": 0.7129,
+      "verdict_vs_reference": "worse"
+    },
+    "Gaussian naive Bayes \u00b7 grid": {
+      "AUC": 0.7539,
+      "AUC_SEM": 0.0119,
+      "F1": 0.7136,
+      "verdict_vs_reference": "worse"
+    },
+    "logistic regression, all features \u00b7 default": {
+      "AUC": 0.7833,
+      "AUC_SEM": 0.0096,
+      "F1": 0.7494,
+      "verdict_vs_reference": "inside the noise"
+    },
+    "logistic regression, all features \u00b7 grid": {
+      "AUC": 0.7872,
+      "AUC_SEM": 0.0114,
+      "F1": 0.7513,
+      "verdict_vs_reference": "inside the noise"
+    },
+    "logistic regression + PCA, all features \u00b7 grid": {
+      "AUC": 0.7845,
+      "AUC_SEM": 0.0105,
+      "F1": 0.7458,
+      "verdict_vs_reference": "inside the noise"
+    }
+  },
+  "kaggle_public_f1": {
+    "ML_Group_01_Version02.csv": 0.80568,
+    "ML_Group_01_Version03.csv": 0.77124,
+    "ML_Group_01_Version04.csv": 0.78743
+  },
+  "stage2_candidate": "logistic regression, all features \u00b7 grid"
+}

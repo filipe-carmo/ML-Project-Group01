@@ -1,0 +1,210 @@
+{
+  "reference": "logistic regression \u00b7 default \u00b7 5 columns",
+  "stage_1": [
+    "logistic regression \u00b7 default \u00b7 5 columns",
+    "AdaBoost \u00b7 random60 \u00b7 5 columns",
+    "LightGBM \u00b7 random60 \u00b7 5 columns",
+    "CatBoost \u00b7 random60 \u00b7 5 columns",
+    "kernel SVM \u00b7 random \u00b7 5 columns",
+    "random forest \u00b7 random \u00b7 5 columns",
+    "extra trees \u00b7 random \u00b7 5 columns",
+    "MLP \u00b7 random \u00b7 5 columns",
+    "Gaussian naive Bayes \u00b7 chosen per fold \u00b7 5 columns"
+  ],
+  "stage_2_finalists": {
+    "boosting": "boosting \u00b7 chosen per fold",
+    "kNN and SVM": "kernel SVM, all features \u00b7 random",
+    "trees and ensembles": "trees and ensembles \u00b7 chosen per fold",
+    "neural networks": "MLP, all features \u00b7 random",
+    "linear": "linear \u00b7 chosen per fold"
+  },
+  "final": "soft voting, all features \u00b7 grid",
+  "final_setting": {
+    "soft voting": {
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "final_cut_off": 0.4,
+  "submission": "ML_Group_01_Version10.csv",
+  "nested": {
+    "AdaBoost \u00b7 random60 \u00b7 5 columns": {
+      "AUC": 0.7754,
+      "F1": 0.7279,
+      "inner AUC": 0.7882,
+      "family": "boosting"
+    },
+    "LightGBM \u00b7 random60 \u00b7 5 columns": {
+      "AUC": 0.7774,
+      "F1": 0.7422,
+      "inner AUC": 0.7941,
+      "family": "boosting"
+    },
+    "CatBoost \u00b7 random60 \u00b7 5 columns": {
+      "AUC": 0.7779,
+      "F1": 0.7334,
+      "inner AUC": 0.7988,
+      "family": "boosting"
+    },
+    "AdaBoost, all features \u00b7 random60": {
+      "AUC": 0.7786,
+      "F1": 0.7283,
+      "inner AUC": 0.7833,
+      "family": "boosting"
+    },
+    "LightGBM, all features \u00b7 random60": {
+      "AUC": 0.79,
+      "F1": 0.7538,
+      "inner AUC": 0.7927,
+      "family": "boosting"
+    },
+    "CatBoost, all features \u00b7 random60": {
+      "AUC": 0.7908,
+      "F1": 0.7478,
+      "inner AUC": 0.7939,
+      "family": "boosting"
+    },
+    "kernel SVM \u00b7 random \u00b7 5 columns": {
+      "AUC": 0.7771,
+      "F1": 0.748,
+      "inner AUC": 0.7976,
+      "family": "kNN and SVM"
+    },
+    "kernel SVM, all features \u00b7 random": {
+      "AUC": 0.7799,
+      "F1": 0.7426,
+      "inner AUC": 0.7895,
+      "family": "kNN and SVM"
+    },
+    "random forest \u00b7 random \u00b7 5 columns": {
+      "AUC": 0.7753,
+      "F1": 0.7425,
+      "inner AUC": 0.7956,
+      "family": "trees and ensembles"
+    },
+    "extra trees \u00b7 random \u00b7 5 columns": {
+      "AUC": 0.778,
+      "F1": 0.726,
+      "inner AUC": 0.7983,
+      "family": "trees and ensembles"
+    },
+    "random forest, all features \u00b7 random": {
+      "AUC": 0.7868,
+      "F1": 0.7495,
+      "inner AUC": 0.7898,
+      "family": "trees and ensembles"
+    },
+    "extra trees, all features \u00b7 random": {
+      "AUC": 0.7912,
+      "F1": 0.7545,
+      "inner AUC": 0.7923,
+      "family": "trees and ensembles"
+    },
+    "soft voting, all features \u00b7 grid": {
+      "AUC": 0.7941,
+      "F1": 0.7553,
+      "inner AUC": 0.7937,
+      "family": "trees and ensembles"
+    },
+    "stacking, all features \u00b7 grid": {
+      "AUC": 0.7934,
+      "F1": 0.7385,
+      "inner AUC": 0.7929,
+      "family": "trees and ensembles"
+    },
+    "MLP \u00b7 random \u00b7 5 columns": {
+      "AUC": 0.7802,
+      "F1": 0.744,
+      "inner AUC": 0.8014,
+      "family": "neural networks"
+    },
+    "MLP, all features \u00b7 random": {
+      "AUC": 0.782,
+      "F1": 0.7402,
+      "inner AUC": 0.7884,
+      "family": "neural networks"
+    },
+    "logistic regression \u00b7 default \u00b7 5 columns": {
+      "AUC": 0.7799,
+      "F1": 0.7423,
+      "inner AUC": 0.7955,
+      "family": "linear"
+    },
+    "logistic regression, all features \u00b7 default": {
+      "AUC": 0.7833,
+      "F1": 0.7494,
+      "inner AUC": 0.784,
+      "family": "linear"
+    },
+    "logistic regression \u00b7 grid \u00b7 5 columns": {
+      "AUC": 0.7785,
+      "F1": 0.7411,
+      "inner AUC": 0.7958,
+      "family": "linear"
+    },
+    "logistic regression, all features \u00b7 grid": {
+      "AUC": 0.7872,
+      "F1": 0.7513,
+      "inner AUC": 0.7894,
+      "family": "linear"
+    },
+    "Gaussian naive Bayes \u00b7 default \u00b7 5 columns": {
+      "AUC": 0.759,
+      "F1": 0.7129,
+      "inner AUC": 0.7826,
+      "family": "linear"
+    },
+    "Gaussian naive Bayes, all features \u00b7 default": {
+      "AUC": 0.7142,
+      "F1": 0.6635,
+      "inner AUC": 0.7282,
+      "family": "linear"
+    },
+    "Gaussian naive Bayes \u00b7 grid \u00b7 5 columns": {
+      "AUC": 0.7539,
+      "F1": 0.7136,
+      "inner AUC": 0.784,
+      "family": "linear"
+    },
+    "Gaussian naive Bayes, all features \u00b7 grid": {
+      "AUC": 0.7453,
+      "F1": 0.6537,
+      "inner AUC": 0.7604,
+      "family": "linear"
+    },
+    "Gaussian naive Bayes \u00b7 chosen per fold \u00b7 5 columns": {
+      "AUC": 0.7539,
+      "F1": 0.7136,
+      "inner AUC": 0.784,
+      "family": "linear"
+    },
+    "boosting \u00b7 chosen per fold": {
+      "AUC": 0.791,
+      "F1": 0.7513,
+      "inner AUC": 0.7946,
+      "family": "boosting"
+    },
+    "trees and ensembles \u00b7 chosen per fold": {
+      "AUC": 0.7911,
+      "F1": 0.7544,
+      "inner AUC": 0.7943,
+      "family": "trees and ensembles"
+    },
+    "linear \u00b7 chosen per fold": {
+      "AUC": 0.7872,
+      "F1": 0.7513,
+      "inner AUC": 0.7894,
+      "family": "linear"
+    },
+    "all families \u00b7 chosen per fold": {
+      "AUC": 0.794,
+      "F1": 0.7549,
+      "inner AUC": 0.7956,
+      "family": "all families"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+* text=auto
+*.pdf binary
+*.zip binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.parquet binary
+*.pkl binary

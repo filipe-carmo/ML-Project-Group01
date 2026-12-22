@@ -1,0 +1,15 @@
+# Libraries the notebooks import. Versions the notebooks were last run with.
+# xgboost, lightgbm, catboost and interpret are used only in 05_Boosting and 09 (allowed by the instructors); the final model is scikit-learn only.
+# tabpfn (open-ended, run_tabpfn.py only) is not needed to run the notebooks.
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.18.0
+scikit-learn==1.9.0
+matplotlib==3.11.0
+seaborn==0.13.2
+jupyter==1.1.1
+ipykernel==6.30.1
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10
+interpret-core==0.7.8

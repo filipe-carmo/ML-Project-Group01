@@ -1,0 +1,173 @@
+{
+  "dataset": "repeat_purchase_feature_selection",
+  "steps": [
+    {
+      "column": "ID as a number",
+      "action": "measured",
+      "reason": "verdict: worse",
+      "rows_affected": 6469,
+      "carries": {
+        "gain": -0.0013962533670964672
+      }
+    },
+    {
+      "column": "customer_id as a number",
+      "action": "measured",
+      "reason": "verdict: inside the noise",
+      "rows_affected": 6469,
+      "carries": {
+        "gain": -0.00023089637696040998
+      }
+    },
+    {
+      "column": "customer_past_rate",
+      "action": "measured",
+      "reason": "verdict: inside the noise",
+      "rows_affected": 6469,
+      "carries": {
+        "gain": -0.000514289572715343
+      }
+    },
+    {
+      "column": "year",
+      "action": "measured",
+      "reason": "verdict: inside the noise",
+      "rows_affected": 6469,
+      "carries": {
+        "gain": 0.0006451586599030889
+      }
+    },
+    {
+      "column": "month",
+      "action": "measured",
+      "reason": "verdict: inside the noise",
+      "rows_affected": 6469,
+      "carries": {
+        "gain": 0.0012084119707766795
+      }
+    },
+    {
+      "column": "day of week",
+      "action": "measured",
+      "reason": "verdict: inside the noise",
+      "rows_affected": 6469,
+      "carries": {
+        "gain": -0.0002742686626990287
+      }
+    },
+    {
+      "column": "feature selection",
+      "action": "forward selection",
+      "reason": "rule from Step 1 applied to the honest (nested) board, Step 14",
+      "rows_affected": 5,
+      "carries": {
+        "selector": "forward selection",
+        "setting": "5",
+        "derived_features": [],
+        "recipe": {
+          "numeric": [
+            "total_payable",
+            "gross_total",
+            "net_total",
+            "tax_total",
+            "shipping_total",
+            "global_discount",
+            "line_discount",
+            "cost",
+            "n_line_items",
+            "invoice_count_current_purchase",
+            "days_since_previous_purchase",
+            "customer_tenure_days",
+            "prior_purchase_count",
+            "prior_total_spend",
+            "prior_mean_purchase_value",
+            "prior_std_purchase_value",
+            "prior_min_purchase_value",
+            "prior_max_purchase_value",
+            "prior_mean_gap_days",
+            "prior_std_gap_days",
+            "purchase_count_30d",
+            "spend_30d",
+            "purchase_count_90d",
+            "spend_90d",
+            "purchase_count_180d",
+            "spend_180d",
+            "purchase_count_365d",
+            "spend_365d",
+            "random_noise",
+            "overdue_ratio",
+            "recent_share",
+            "purchases_per_year",
+            "spend_per_purchase_365d",
+            "discount_share",
+            "margin_rate",
+            "purchase_month_sin",
+            "purchase_month_cos",
+            "purchase_dow"
+          ],
+          "categorical": [
+            "payment_type",
+            "salesperson",
+            "commercial_zone",
+            "transport_method",
+            "warehouse",
+            "document_series",
+            "purchase_quarter"
+          ],
+          "fill_numeric": "structural",
+          "fill_categorical": "mode",
+          "indicators": [],
+          "outliers": "keep",
+          "log1p": [
+            "total_payable",
+            "gross_total",
+            "net_total",
+            "tax_total",
+            "shipping_total",
+            "global_discount",
+            "line_discount",
+            "cost",
+            "n_line_items",
+            "invoice_count_current_purchase",
+            "days_since_previous_purchase",
+            "prior_purchase_count",
+            "prior_total_spend",
+            "prior_mean_purchase_value",
+            "prior_std_purchase_value",
+            "prior_min_purchase_value",
+            "prior_max_purchase_value",
+            "prior_mean_gap_days",
+            "prior_std_gap_days",
+            "purchase_count_30d",
+            "spend_30d",
+            "purchase_count_90d",
+            "spend_90d",
+            "purchase_count_180d",
+            "spend_180d",
+            "purchase_count_365d",
+            "spend_365d",
+            "purchases_per_year",
+            "spend_per_purchase_365d"
+          ],
+          "encoding": "one-hot",
+          "scaler": "standard",
+          "two_gap_spread": true,
+          "min_frequency": 10
+        },
+        "kept_on_all_rows": [
+          "discount_share",
+          "margin_rate",
+          "net_total",
+          "purchase_count_365d",
+          "purchase_month_sin"
+        ],
+        "excluded_identifiers": {
+          "ID": "excluded: a row label (Step 4)",
+          "customer_id": "excluded as a number: a name, not a quantity (Step 4)",
+          "purchase_date": "excluded as a raw timestamp"
+        },
+        "part_4_requirement": "compare the selected set with all features by nested cross-validation"
+      }
+    }
+  ]
+}

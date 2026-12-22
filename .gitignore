@@ -1,0 +1,39 @@
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Office temp / lock files
+~$*
+*.tmp
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Large data (keep out of git; add exceptions deliberately)
+*.parquet
+*.h5
+*.pkl
+
+# Personal data of other students, never commit
+Groups.pdf
+
+# Course materials and data: never on GitHub
+*.pdf
+*.zip
+*.csv
+data/*
+!data/README.md
+!submissions/
+!submissions/ML_Group_01_Version10.csv
+login.htm
+
+# Local context for Claude, kept out of the repo
+CLAUDE.md

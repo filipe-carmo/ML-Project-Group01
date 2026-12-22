@@ -1,0 +1,186 @@
+{
+  "dataset": "repeat_purchase_eda",
+  "steps": [
+    {
+      "column": "all columns",
+      "action": "roles",
+      "reason": "decided by what each column measures, not by its dtype",
+      "rows_affected": 39,
+      "carries": {
+        "target": "repeat_purchase_90d",
+        "identifiers": [
+          "ID",
+          "customer_id"
+        ],
+        "date": "purchase_date",
+        "categorical": [
+          "payment_type",
+          "salesperson",
+          "commercial_zone",
+          "transport_method",
+          "warehouse",
+          "document_series"
+        ],
+        "numeric": [
+          "total_payable",
+          "gross_total",
+          "net_total",
+          "tax_total",
+          "shipping_total",
+          "global_discount",
+          "line_discount",
+          "cost",
+          "n_line_items",
+          "invoice_count_current_purchase",
+          "days_since_previous_purchase",
+          "customer_tenure_days",
+          "prior_purchase_count",
+          "prior_total_spend",
+          "prior_mean_purchase_value",
+          "prior_std_purchase_value",
+          "prior_min_purchase_value",
+          "prior_max_purchase_value",
+          "prior_mean_gap_days",
+          "prior_std_gap_days",
+          "purchase_count_30d",
+          "spend_30d",
+          "purchase_count_90d",
+          "spend_90d",
+          "purchase_count_180d",
+          "spend_180d",
+          "purchase_count_365d",
+          "spend_365d",
+          "random_noise"
+        ]
+      }
+    },
+    {
+      "column": "ghost rows",
+      "action": "OPEN: drop or keep",
+      "reason": "blank in every feature, no date, so they cannot be placed in a time fold",
+      "rows_affected": 65,
+      "carries": {
+        "rule": "all features missing"
+      }
+    },
+    {
+      "column": "impossible values",
+      "action": "OPEN: blank, repair, clip, drop rows or flag",
+      "reason": "1e9 placeholders and -4 codes are codes; negative means and 365-day spends are sign flips, proved by the identities",
+      "rows_affected": 94,
+      "carries": {
+        "rules": {
+          "prior_mean_purchase_value": [
+            "< 0 sign flip",
+            ">= 1e8 placeholder"
+          ],
+          "spend_365d": [
+            "< 0 sign flip",
+            ">= 1e8 placeholder"
+          ],
+          "days_since_previous_purchase": [
+            "== -4 code"
+          ],
+          "prior_mean_gap_days": [
+            "== -4 code"
+          ]
+        }
+      }
+    },
+    {
+      "column": "history columns",
+      "action": "OPEN: recover, fill and/or flag",
+      "reason": "most gaps are first purchases (no history); some means are recomputable exactly",
+      "rows_affected": 2019,
+      "carries": {
+        "history": [
+          "days_since_previous_purchase",
+          "prior_mean_purchase_value",
+          "prior_std_purchase_value",
+          "prior_min_purchase_value",
+          "prior_max_purchase_value",
+          "prior_mean_gap_days",
+          "prior_std_gap_days",
+          "spend_365d"
+        ],
+        "recomputable": {
+          "prior_mean_purchase_value": "prior_total_spend / prior_purchase_count",
+          "days_since_previous_purchase": "gap to the customer's previous purchase"
+        }
+      }
+    },
+    {
+      "column": "money, count and day columns",
+      "action": "OPEN: outlier treatment",
+      "reason": "right-skewed, several mostly zeros; 1.5xIQR would delete most rows and the positives with them",
+      "rows_affected": 28,
+      "carries": {
+        "skewed": [
+          "total_payable",
+          "gross_total",
+          "net_total",
+          "tax_total",
+          "shipping_total",
+          "global_discount",
+          "line_discount",
+          "cost",
+          "n_line_items",
+          "invoice_count_current_purchase",
+          "days_since_previous_purchase",
+          "prior_purchase_count",
+          "prior_total_spend",
+          "prior_mean_purchase_value",
+          "prior_std_purchase_value",
+          "prior_min_purchase_value",
+          "prior_max_purchase_value",
+          "prior_mean_gap_days",
+          "prior_std_gap_days",
+          "purchase_count_30d",
+          "spend_30d",
+          "purchase_count_90d",
+          "spend_90d",
+          "purchase_count_180d",
+          "spend_180d",
+          "purchase_count_365d",
+          "spend_365d"
+        ]
+      }
+    },
+    {
+      "column": "categoricals",
+      "action": "OPEN: encoding, rare levels, calendar-like columns",
+      "reason": "transport_method has many rare levels; document_series, commercial_zone and warehouse are dominated by one level or track the calendar",
+      "rows_affected": 6,
+      "carries": {
+        "calendar_like": [
+          "document_series",
+          "commercial_zone",
+          "warehouse"
+        ]
+      }
+    },
+    {
+      "column": "clientes.csv",
+      "action": "OPEN: join or not",
+      "reason": "customer_since_year duplicates tenure; most other columns are identifiers or empty",
+      "rows_affected": 1143,
+      "carries": {
+        "candidates": [
+          "customer_since_year",
+          "country_or_region",
+          "commercial_region",
+          "island"
+        ]
+      }
+    },
+    {
+      "column": "random_noise and redundancy",
+      "action": "OPEN: selection",
+      "reason": "random_noise has no relationship with the target; many numeric pairs above 0.7",
+      "rows_affected": 41,
+      "carries": {
+        "redundant_pairs": 41
+      }
+    }
+  ]
+}
