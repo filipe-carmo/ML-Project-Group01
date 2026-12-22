@@ -78,3 +78,9 @@ In the course environment as it is, without XGBoost, LightGBM, CatBoost and inte
 still runs from start to end and writes the same submission: `09` reads the CatBoost and LightGBM
 results of Steps 8 and 10 from `logs/library_options.json`, and `10` does not refit the Explainable
 Boosting Machine (Step 2). Both say so when it happens.
+
+## Use of AI
+
+This project was prepared with the assistance of Claude (Anthropic), used for writing and reviewing
+code, running experiments and drafting text. The objectives, the methodological decisions and the
+final choices are the group's, who reviewed the content and take responsibility for it.
