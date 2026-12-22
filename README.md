@@ -37,7 +37,7 @@ choice, on every row of `train.csv`. The model is assessed by nested cross-valid
 selection, search and cut-off are redone inside each outer training side); the test set is
 only scored by the Kaggle submissions.
 
-## Results so far and their limits
+## Results and their limits
 
 * Final recipe (02): AUC 0.7833 on the instrument, cut-off 0.35.
 * Adopted model (04): logistic regression, five columns, nested AUC 0.780, F1 0.742.
@@ -67,9 +67,14 @@ Download `train.csv`, `test.csv`, `clientes.csv` and `sample_submission.csv` fro
 
 ## Setup
 
-`environment.yml` is the course environment (conda, Python 3.13):
+`environment.yml` is the course environment (conda, Python 3.13) plus the four boosting libraries:
 
     conda env create -f environment.yml
     conda activate machine_learning
 
 Without conda: `pip install -r requirements.txt`.
+
+In the course environment as it is, without XGBoost, LightGBM, CatBoost and interpret, every notebook
+still runs from start to end and writes the same submission: `09` reads the CatBoost and LightGBM
+results of Steps 8 and 10 from `logs/library_options.json`, and `10` does not refit the Explainable
+Boosting Machine (Step 2). Both say so when it happens.

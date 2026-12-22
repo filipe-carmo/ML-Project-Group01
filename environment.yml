@@ -19,3 +19,8 @@ dependencies:
       - scipy==1.18.0
       - seaborn==0.13.2
       - tqdm==4.67.1
+      # added to the course environment for the boosting comparison (05, 09, 10)
+      - xgboost==3.4.1
+      - lightgbm==4.7.0
+      - catboost==1.2.10
+      - interpret-core==0.7.8

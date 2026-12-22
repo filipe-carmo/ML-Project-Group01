@@ -1,10 +1,10 @@
 """XGBoost, LightGBM, CatBoost and the Explainable Boosting Machine for 05_Boosting.
 
-These four packages (xgboost, lightgbm, catboost, interpret) are NOT on the brief's list of allowed packages (own
-implementations, vanilla scikit-learn, TensorFlow, Keras, PyTorch with skorch,
-Transformers). The group uses them as the reference gradient-boosting libraries and
-keeps the scikit-learn boosting models next to them, so no conclusion rests on these
-four alone.
+These four packages (xgboost, lightgbm, catboost, interpret) are not on the brief's list; the
+instructors allowed them. The group uses them as the reference gradient-boosting libraries and
+keeps the scikit-learn boosting models next to them. The final model uses scikit-learn only.
+Each package is imported when one of its models is built, so reading the saved results does
+not need it.
 
 Importing this module registers them in `modelling.MODELS`. One thread per fit: the
 search runs the settings in parallel instead. No early stopping (see boosting.py).
